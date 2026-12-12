@@ -1,0 +1,12 @@
+/* Site tweaks. Colours and fonts live in _brand.yml. */
+.about-image {
+  border: 3px solid #c2410c;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+h2 {
+  margin-top: 2rem;
+}

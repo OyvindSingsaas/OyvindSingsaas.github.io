@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am a PhD candidate in statistics at NTNU in Trondheim and the Centre for Geophysical Forecasting, supervised by Jo Eidsvik and John Paige. I expect to finish in summer 2027."
+  },
+  {
+    "objectID": "about.html#background",
+    "href": "about.html#background",
+    "title": "About",
+    "section": "Background",
+    "text": "Background\n\nPhD, Statistics, NTNU (2024 to 2027, expected)\nMSc, Applied Physics and Mathematics (Industrial Mathematics), NTNU. Thesis: neural networks for genomic prediction in a wild bird population.\nExchange semester, Budapest University of Technology and Economics (physics), spring 2022\nSummer internship, If Insurance: statistical modelling in Python"
+  },
+  {
+    "objectID": "about.html#tools",
+    "href": "about.html#tools",
+    "title": "About",
+    "section": "Tools",
+    "text": "Tools\nPython, PyTorch, TensorFlow, SQL, Git, LaTeX."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\noye0195@gmail.com · GitHub"
+  },
+  {
+    "objectID": "about.html#outside-work",
+    "href": "about.html#outside-work",
+    "title": "About",
+    "section": "Outside work",
+    "text": "Outside work\nI prefer to spend my free time outdoors, hiking, cycling, hunting or fishing!"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Øyvind Singsaas",
+    "section": "",
+    "text": "I develop methods for modelling spatiotemporal data from geophysics.\nI am a PhD candidate in statistics at NTNU and the Centre for Geophysical Forecasting. My main focus is at the intersection of statistics and machine learning: point-process models for earthquakes and microseismicity, and neural methods for fitting models whose likelihoods are tricky."
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Many natural hazards, such as rockslides and earthquakes, are rare, noisy and only partly observed. A forecast that gives a single number is not very useful. A decision-maker needs to know how likely an event is, and how sure the model is about that estimate. My research is about building models that give both, and checking that their uncertainty can be trusted."
+  },
+  {
+    "objectID": "research.html#forecasting-with-honest-uncertainty",
+    "href": "research.html#forecasting-with-honest-uncertainty",
+    "title": "Research",
+    "section": "",
+    "text": "Many natural hazards, such as rockslides and earthquakes, are rare, noisy and only partly observed. A forecast that gives a single number is not very useful. A decision-maker needs to know how likely an event is, and how sure the model is about that estimate. My research is about building models that give both, and checking that their uncertainty can be trusted."
+  },
+  {
+    "objectID": "research.html#simulation-based-inference",
+    "href": "research.html#simulation-based-inference",
+    "title": "Research",
+    "section": "Simulation-based inference",
+    "text": "Simulation-based inference\nA statistical model is only as useful as our ability to fit it to data. For many realistic models of earthquakes and other clustered events, the likelihood, the formula that connects parameters to data, is too complicated to write down or to compute. Simulation-based inference sidesteps this: we simulate many datasets from the model, and train a neural network to recognise which parameters could have produced data that looks like ours.\nI work with neural likelihood and posterior estimators (including normalizing flows and neural classifiers), and with checks that tell us whether the resulting uncertainty is well calibrated.\n\n\n\nParameter estimates on simulated data. The neural method (NF, green) gives much narrower estimates than approximate Bayesian computation (ABC, grey). The dashed red line is the true value."
+  },
+  {
+    "objectID": "research.html#seismic-activity-at-åknes",
+    "href": "research.html#seismic-activity-at-åknes",
+    "title": "Research",
+    "section": "Seismic activity at Åknes",
+    "text": "Seismic activity at Åknes\nÅknes is an unstable rock slope in western Norway that is monitored closely because a large rockslide could be dangerous. My work there combines two ideas:\n\nPoint-process models describe when and where small seismic events occur, and how they cluster in time and space.\nWeather and recent activity as drivers: our Weibull regression model links these to the waiting times between microseismic events, and is tested as a real-time forecast against Hawkes processes.\n\n\n\n\nFitted event rates at Åknes from 2015 to 2024 for several models, compared with a simple smoothed estimate (KDE, dashed). A yearly rhythm is clearly visible. Grey bands mark periods without geophone data.\n\n\n\n\n\nTraining scheme for the Weibull model: a neural network predicts the scale parameter from event times and covariates, while the shape parameter is learned alongside it."
+  },
+  {
+    "objectID": "research.html#earthquake-models",
+    "href": "research.html#earthquake-models",
+    "title": "Research",
+    "section": "Earthquake models",
+    "text": "Earthquake models\n\nSee Publications for the papers."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Things I build outside of research, for fun and to learn."
+  },
+  {
+    "objectID": "projects.html#cozyspace",
+    "href": "projects.html#cozyspace",
+    "title": "Projects",
+    "section": "CozySpace",
+    "text": "CozySpace\nLive visualization of the speed of our signals traveling to different man-made objects such as Voyager and other space events. Explore the sounds of outer space by hovering your mouse over different objects and learn about their origin.\n\n\n\nCozySpace sketch\n\n\nOpen the sketch\nStatus: early sketch."
+  },
+  {
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
+    "section": "",
+    "text": "Singsaas, Ø. H., Paige, J. L., Eidsvik, J. (2026). Neural simulation-based inference for nonhomogeneous Neyman–Scott processes on the Åknes rock slope. Spatial Statistics, 75, 101031. doi:10.1016/j.spasta.2026.101031\nNeural likelihood estimators (normalizing flows and calibrated neural classifiers) for a point-process model whose likelihood cannot be computed. The method is better calibrated and far cheaper than approximate Bayesian computation (ABC), and is applied to seismic events and covariates at Åknes.\nDengerud, K. K., Singsaas, Ø. H., Eidsvik, J., Langet, N. (2026). Weibull regression for seismic waiting times at the unstable Åknes rock slope. Applied Computing and Geosciences, 32, 100411. doi:10.1016/j.acags.2026.100411\nWeibull regression with a neural-network scale parameter that links weather and recent activity to microseismic waiting times, benchmarked against Hawkes processes in real-time forecasting. Code: github.com/OyvindSingsaas/Weibull_regression_Aaknes"
+  }
+]
