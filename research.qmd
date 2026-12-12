@@ -1,0 +1,32 @@
+---
+title: "Research"
+---
+
+## Forecasting with honest uncertainty
+
+Many natural hazards, such as rockslides and earthquakes, are rare, noisy and only partly observed. A forecast that gives a single number is not very useful. A decision-maker needs to know how likely an event is, and how sure the model is about that estimate. My research is about building models that give both, and checking that their uncertainty can be trusted.
+
+## Simulation-based inference
+
+A statistical model is only as useful as our ability to fit it to data. For many realistic models of earthquakes and other clustered events, the likelihood, the formula that connects parameters to data, is too complicated to write down or to compute. Simulation-based inference sidesteps this: we simulate many datasets from the model, and train a neural network to recognise which parameters could have produced data that looks like ours.
+
+I work with neural likelihood and posterior estimators (including normalizing flows and neural classifiers), and with checks that tell us whether the resulting uncertainty is well calibrated.
+
+![Parameter estimates on simulated data. The neural method (NF, green) gives much narrower estimates than approximate Bayesian computation (ABC, grey). The dashed red line is the true value.](images/NS_posteriors.png){fig-alt="Posterior densities for five model parameters, comparing a normalizing-flow method with ABC and other approaches"}
+
+## Seismic activity at Åknes
+
+Åknes is an unstable rock slope in western Norway that is monitored closely because a large rockslide could be dangerous. My work there combines two ideas:
+
+- **Point-process models** describe when and where small seismic events occur, and how they cluster in time and space.
+- **Weather and recent activity** as drivers: our Weibull regression model links these to the waiting times between microseismic events, and is tested as a real-time forecast against Hawkes processes.
+
+![Fitted event rates at Åknes from 2015 to 2024 for several models, compared with a simple smoothed estimate (KDE, dashed). A yearly rhythm is clearly visible. Grey bands mark periods without geophone data.](images/NS_intensity_function.png){fig-alt="Time series of expected microseismic events per day at Åknes, 2015 to 2024, for several fitted models"}
+
+![Training scheme for the Weibull model: a neural network predicts the scale parameter from event times and covariates, while the shape parameter is learned alongside it.](images/weibull.png){fig-alt="Diagram of the training scheme for a Weibull model with a neural-network scale parameter"}
+
+## Earthquake models
+
+![](images/earthquakes-web.jpg){fig-alt="Two maps of a region off northern Norway: estimated background earthquake intensity on the left, and the completeness magnitude on the right"}
+
+See [Publications](publications.qmd) for the papers.

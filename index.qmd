@@ -1,7 +1,18 @@
 ---
 title: "Øyvind Singsaas"
+about:
+  template: jolla
+  image: images/portrait.jpg
+  image-alt: "Øyvind hiking in the mountains of Trøndelag"
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/OyvindSingsaas
+format:
+  html:
+    include-after-body: animation.html
 ---
 
-This is a Quarto website.
+I develop methods for modelling spatiotemporal data from geophysics.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+I am a PhD candidate in statistics at NTNU and the [Centre for Geophysical Forecasting](https://www.ntnu.edu/cgf). My main focus is at the intersection of statistics and machine learning: point-process models for earthquakes and microseismicity, and neural methods for fitting models whose likelihoods are tricky.

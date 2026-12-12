@@ -2,4 +2,33 @@
 title: "About"
 ---
 
-About this site
+I am a PhD candidate in statistics at NTNU in Trondheim and the Centre for Geophysical Forecasting, supervised by Jo Eidsvik and John Paige. I expect to finish in summer 2027.
+
+## Background
+
+- **PhD, Statistics**, NTNU (2024 to 2027, expected)
+- **MSc, Applied Physics and Mathematics (Industrial Mathematics)**, NTNU. Thesis: neural networks for genomic prediction in a wild bird population.
+- **Exchange semester**, Budapest University of Technology and Economics (physics), spring 2022
+- **Summer internship**, If Insurance: statistical modelling in Python
+
+## Tools
+
+Python, PyTorch, TensorFlow, SQL, Git, LaTeX.
+
+## Contact
+
+oye0195@gmail.com · [GitHub](https://github.com/OyvindSingsaas)
+
+## Outside work
+
+I prefer to spend my free time outdoors, hiking, cycling, hunting or fishing!
+
+::: {layout-ncol=2}
+![](images/trail-running.jpg){fig-alt="Running on a mountain trail"}
+
+![](images/cycling.jpg){fig-alt="Cycling in a helmet and orange jersey"}
+
+![](images/fishing.jpg){fig-alt="Holding a salmon in a landing net"}
+
+![](images/autumn.jpg){fig-alt="Resting on autumn tundra with a dog"}
+:::

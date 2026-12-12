@@ -1,0 +1,11 @@
+---
+title: "Publications"
+---
+
+**Singsaas, Ø. H.**, Paige, J. L., Eidsvik, J. (2026). *Neural simulation-based inference for nonhomogeneous Neyman–Scott processes on the Åknes rock slope.* Spatial Statistics, 75, 101031. [doi:10.1016/j.spasta.2026.101031](https://doi.org/10.1016/j.spasta.2026.101031)
+
+Neural likelihood estimators (normalizing flows and calibrated neural classifiers) for a point-process model whose likelihood cannot be computed. The method is better calibrated and far cheaper than approximate Bayesian computation (ABC), and is applied to seismic events and covariates at Åknes.
+
+Dengerud, K. K., **Singsaas, Ø. H.**, Eidsvik, J., Langet, N. (2026). *Weibull regression for seismic waiting times at the unstable Åknes rock slope.* Applied Computing and Geosciences, 32, 100411. [doi:10.1016/j.acags.2026.100411](https://doi.org/10.1016/j.acags.2026.100411)
+
+Weibull regression with a neural-network scale parameter that links weather and recent activity to microseismic waiting times, benchmarked against Hawkes processes in real-time forecasting. Code: [github.com/OyvindSingsaas/Weibull_regression_Aaknes](https://github.com/OyvindSingsaas/Weibull_regression_Aaknes)

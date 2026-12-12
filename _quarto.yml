@@ -7,6 +7,9 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - research.qmd
+      - publications.qmd
+      - projects.qmd
       - about.qmd
 
 format:

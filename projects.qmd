@@ -1,0 +1,17 @@
+---
+title: "Projects"
+---
+
+Things I build outside of research, for fun and to learn.
+
+## CozySpace
+
+Live visualization of the speed of our signals traveling to different man-made objects such as Voyager and other space events. Explore the sounds of outer space by hovering your mouse over different objects and learn about their origin.
+
+![CozySpace sketch](images/cozyspace-web.jpg){fig-alt="Screenshot of the CozySpace sketch"}
+
+[Open the sketch](https://oyvindsingsaas.github.io/CozySpace/sketch/){.btn .btn-outline-primary}
+
+*Status: early sketch.*
+
+<!-- Add further projects below, one section each: a title, two or three sentences, a link, and a screenshot if you have one. -->
