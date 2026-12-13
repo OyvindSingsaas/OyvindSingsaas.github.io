@@ -1,0 +1,41 @@
+---
+title: "Summary statistics"
+description: "Turning \"these points look clustered\" into something you can measure and test."
+image: ../images/thumb_sumstats.png
+---
+
+## What and why
+
+The eye is quick to see clusters in a point pattern, but it is also easily fooled. Summary statistics turn "these points look clustered" into a number you can test: how many neighbours does a typical point have within a distance $r$, compared with what complete randomness would give?
+
+## Key idea
+
+![Two classical summaries for three simulated patterns. The grey band shows what a completely random (Poisson) pattern typically gives. A clustered pattern lies above it at short distances. A regular, hard-core pattern lies below it and has no pairs closer than the hard-core distance.](../images/sumstats.png){fig-alt="Two panels showing L(r) minus r and the pair correlation function for clustered, regular and random patterns"}
+
+- **Ripley's K-function** counts the expected number of further points within distance $r$ of a typical point, scaled by the intensity. For a Poisson process $K(r) = \pi r^2$, so the transformed version $L(r) - r = \sqrt{K(r)/\pi} - r$ is zero under randomness.
+- **The pair correlation function** $g(r)$ looks at pairs at exactly distance $r$. It is easier to read at a given scale, but noisier to estimate.
+
+::: {.callout-note collapse="true"}
+## For the technical reader: definitions and estimation
+
+For a stationary, isotropic process in the plane with intensity $\rho$,
+
+$$
+K(r) = \frac{1}{\rho}\,\mathbb{E}^{!}_{o}\!\left[X\big(b(o,r)\big)\right], \qquad g(r) = \frac{K'(r)}{2\pi r},
+$$
+
+where $\mathbb{E}^{!}_{o}$ is expectation under the reduced Palm distribution at the origin, the process seen from a typical point (see [Point processes](point-processes.qmd)).
+
+The figure uses patterns simulated on a torus, which removes edge effects. Real data need edge-corrected estimators, and inhomogeneous versions of $K$ and $g$ when the intensity varies in space. Otherwise, variation in intensity is easily mistaken for clustering.
+:::
+
+These statistics are also the classical bridge to [simulation-based inference](sbi.qmd): when a model's likelihood is unavailable, one can compare simulated and observed patterns through their summaries. Neural networks can instead learn summaries directly from the data.
+
+## My work
+
+*[Edit: how you use K, g and other summaries in your own work.]*
+
+## Further reading
+
+- Ripley, B. D. (1977). Modelling spatial patterns. *Journal of the Royal Statistical Society, Series B*, 39(2), 172–212.
+- Baddeley, A., Rubak, E. and Turner, R. (2015). *Spatial Point Patterns: Methodology and Applications with R.* Chapman & Hall/CRC.

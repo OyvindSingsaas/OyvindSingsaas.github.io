@@ -1,0 +1,47 @@
+---
+title: "Simulation-based inference"
+description: "Fitting models you can simulate from, but whose likelihood you cannot write down."
+image: ../images/thumb_sbi.png
+---
+
+## What and why
+
+Many realistic models are easy to simulate from but impossible to write a likelihood for. Clustered point processes with hidden parents are a typical example: the likelihood requires summing over every way the hidden structure could have produced the data. Simulation-based inference fits such models by comparing simulated and observed data instead.
+
+## Key idea
+
+![Neural simulation-based inference: an expensive training phase on simulated data, done once, followed by fast inference for any observed dataset.](../images/sbi_pipeline.png){fig-alt="Diagram: draw parameters, simulate data, train a neural network, and use it to get a posterior for observed data"}
+
+The classical approach, approximate Bayesian computation (ABC), keeps parameter values whose simulations look close to the observed data. It is simple and general, but slow, and it depends on a good choice of summary statistics and tolerance. Neural methods instead train a network on many simulated pairs of parameters and data, and then use it to answer questions about the parameters directly.
+
+![Parameter estimates on simulated data. The neural method (NF, green) gives much narrower estimates than ABC (grey). The dashed red line is the true value.](../images/NS_posteriors.png){fig-alt="Posterior densities for five model parameters, comparing a normalizing-flow method with ABC and other approaches"}
+
+## Methods at a glance
+
+| Method | What is learned | Result | Reusable for new data? |
+|---|---|---|---|
+| ABC | Nothing: simulations close to the data are kept | Posterior samples | No, start over |
+| Neural posterior estimation (NPE) | $p(\theta \mid x)$ directly | Posterior | Yes (amortised) |
+| Neural likelihood estimation | $p(x \mid \theta)$, or of summaries | Likelihood, combined with the prior by MCMC | Partly |
+| Neural ratio and classifier methods | $p(x \mid \theta) / p(x)$, via a classifier | Likelihood up to a constant | Partly |
+| Neural Bayes estimators | A map from data to an estimate | Point estimates, and quantiles for intervals | Yes (amortised) |
+
+::: {.callout-note collapse="true"}
+## For the technical reader: calibration and pitfalls
+
+A neural approximation can be confidently wrong, so checking it matters as much as fitting it.
+
+- **Calibration:** simulation-based calibration and coverage tests check whether credible intervals contain the truth as often as they claim. Classifier-based likelihoods can also be recalibrated, for example by Platt scaling or Godambe-type adjustments.
+- **Model checks:** posterior predictive checks compare new simulations from the fitted model with the observed data, for example through the [summary statistics](summary-statistics.qmd).
+- **Misspecification:** the network only knows the simulator. If the real data differ from anything the simulator can produce, the answer may still look precise, so out-of-distribution checks are needed.
+:::
+
+## My work
+
+In Singsaas, Paige and Eidsvik (2026) we use neural likelihood estimators, normalizing flows and calibrated neural classifiers, for nonhomogeneous Neyman–Scott processes. Applied to seismic events and covariates at Åknes, they are better calibrated and far cheaper than ABC. See [Publications](../publications.qmd).
+
+## Further reading
+
+- Cranmer, K., Brehmer, J. and Louppe, G. (2020). The frontier of simulation-based inference. *PNAS*, 117(48), 30055–30062.
+- Beaumont, M. A., Zhang, W. and Balding, D. J. (2002). Approximate Bayesian computation in population genetics. *Genetics*, 162(4), 2025–2035.
+- Sainsbury-Dale, M., Zammit-Mangion, A. and Huser, R. (2024). Likelihood-free parameter estimation with neural Bayes estimators. *The American Statistician*, 78(1), 1–14.

@@ -1,0 +1,51 @@
+---
+title: "Point processes"
+description: "Models for events that happen at random times and places, and how they cluster."
+image: ../images/thumb_pp.png
+---
+
+## What and why
+
+A point process is a model for events that occur at random locations in time, space, or both: earthquakes, lightning strikes, trees in a forest. The interesting question is usually not where single events happen, but how they relate to each other. Are they independent, do they cluster, or do they keep their distance?
+
+## Key idea
+
+![Three point processes. Left: a Poisson process, where points ignore each other. Middle: a Neyman–Scott process, where points cluster around hidden centres. Right: a Hawkes process in time, where every event temporarily raises the rate of new events.](../images/pp_patterns.png){fig-alt="Three panels: random points, clustered points around hidden centres, and a time series of a self-exciting intensity with events"}
+
+Two families of clustering models are central to my work:
+
+- **Neyman–Scott processes:** clusters form around unobserved "parent" points. Useful when events share a common cause.
+- **Hawkes processes:** events trigger new events. Useful when the past drives the future, as with aftershocks. The animation on the [home page](../index.qmd) is a small Hawkes-type process.
+
+::: {.callout-note collapse="true"}
+## For the technical reader: moments and Palm distributions
+
+A point process $X$ is often summarised by its moments. The intensity $\rho(u)$ is the expected number of points per unit area near $u$, and the second-order product density $\rho^{(2)}(u,v)$ does the same for pairs. Their ratio, the pair correlation function
+
+$$
+g(u,v) = \frac{\rho^{(2)}(u,v)}{\rho(u)\,\rho(v)},
+$$
+
+equals 1 for a Poisson process, exceeds 1 under clustering and is below 1 under regularity.
+
+The Palm distribution describes the process as seen from a typical point: the distribution of $X$ given that it has a point at $u$. For a Poisson process, conditioning on a point changes nothing else (the Slivnyak–Mecke theorem). For a Neyman–Scott process, the reduced Palm distribution at $u$ is the original process plus the rest of the cluster containing $u$. This is why points in a clustered pattern see more neighbours than average, and it is the basis for second-order summaries such as the [K-function](summary-statistics.qmd).
+
+A Hawkes process is defined through its conditional intensity
+
+$$
+\lambda(t \mid \mathcal{H}_t) = \mu + \sum_{t_i < t} \phi(t - t_i),
+$$
+
+where $\mu$ is a background rate and $\phi$ a triggering kernel. If $\int \phi < 1$, each event has on average fewer than one direct offspring, and the process is stable.
+:::
+
+## My work
+
+- Inference for nonhomogeneous Neyman–Scott processes with covariates, applied to microseismicity at Åknes, using neural simulation-based inference. See [Publications](../publications.qmd).
+- Hawkes and ETAS-type models for earthquake catalogues. See [Earthquake models](earthquakes.qmd).
+
+## Further reading
+
+- Møller, J. and Waagepetersen, R. P. (2004). *Statistical Inference and Simulation for Spatial Point Processes.* Chapman & Hall/CRC.
+- Daley, D. J. and Vere-Jones, D. (2003, 2008). *An Introduction to the Theory of Point Processes*, Vols. I–II. Springer.
+- Hawkes, A. G. (1971). Spectra of some self-exciting and mutually exciting point processes. *Biometrika*, 58(1), 83–90.

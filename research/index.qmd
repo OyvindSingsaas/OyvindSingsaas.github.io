@@ -1,0 +1,16 @@
+---
+title: "Research"
+listing:
+  contents:
+    - point-processes.qmd
+    - summary-statistics.qmd
+    - sbi.qmd
+    - earthquakes.qmd
+  type: grid
+  grid-columns: 2
+  sort: false
+  fields: [image, title, description]
+  image-height: 200px
+---
+
+I work on statistical models for events that happen at random times and places, such as earthquakes, and on methods for fitting those models when classical methods break down. The four topics below build on each other: point processes are the models, summary statistics describe the patterns they produce, simulation-based inference fits them to data, and earthquake models are where it all comes together.

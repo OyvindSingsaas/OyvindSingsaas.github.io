@@ -1,0 +1,64 @@
+---
+title: "Earthquake models"
+description: "ETAS, where it falls short, and my applications from Åknes to the Norwegian margin."
+image: ../images/thumb_etas.png
+---
+
+## What and why
+
+Earthquakes cluster. A large event is followed by aftershocks, which can trigger aftershocks of their own. Forecasting seismicity means separating this cascade from the steady background, and getting the uncertainty right.
+
+## The ETAS model
+
+The epidemic-type aftershock sequence (ETAS) model is the standard statistical model for this. Every earthquake is either a background event or triggered by an earlier one. Larger earthquakes trigger more aftershocks, the rate of aftershocks decays with time (the Omori–Utsu law), and magnitudes follow the Gutenberg–Richter law, where each step up in magnitude is about ten times rarer.
+
+![A simulated year of earthquakes from an ETAS model. Background events (orange) occur at a constant rate, and triggered events (blue) follow larger ones. The magnitude 6.1 event on day 180 sets off a sequence that dominates the catalogue for weeks.](../images/etas.png){fig-alt="Magnitude-time plot and cumulative count of a simulated ETAS catalogue, with a clear aftershock sequence after a large event"}
+
+::: {.callout-note collapse="true"}
+## For the technical reader: the model
+
+The temporal ETAS model has conditional intensity
+
+$$
+\lambda(t \mid \mathcal{H}_t) = \mu + \sum_{t_i < t} K\, e^{\alpha (m_i - M_0)}\, f(t - t_i),
+\qquad f(t) = \frac{(p-1)\,c^{p-1}}{(t + c)^{p}},
+$$
+
+with magnitudes drawn independently from the Gutenberg–Richter density $\beta e^{-\beta(m - M_0)}$ for $m \ge M_0$, where $\beta = b \ln 10$. Here $K$ is the expected number of direct aftershocks of an event at the threshold magnitude $M_0$. For $\alpha < \beta$ the branching ratio is $n = K \beta / (\beta - \alpha)$, the mean number of direct aftershocks per event, and $n < 1$ keeps the process stable. Spatial ETAS adds a kernel for where aftershocks occur, usually widening with magnitude.
+
+The figure uses $\mu = 0.4$ per day, $K = 0.18$, $\alpha = 1.7$, $c = 0.01$ days, $p = 1.2$, $b = 1$ and $M_0 = 2.5$, so $n \approx 0.69$, with one magnitude 6.1 event added on day 180.
+:::
+
+## Where standard ETAS falls short
+
+- **Incomplete catalogues:** right after a large earthquake, small events are missed because their signals overlap. Networks are also less sensitive far from stations, so the completeness magnitude varies in space and time. Ignoring this biases the parameter estimates.
+- **Constant background:** a stationary background rate ignores slow drivers such as fluids or seasonal effects.
+- **Independent magnitudes:** the Gutenberg–Richter law with a fixed $b$-value ignores evidence that the magnitude distribution can change over time and space.
+- **Hard estimation:** the likelihood is flat in some directions, the parameters trade off against each other, estimates are unstable for short catalogues, and fitting is expensive for large ones.
+- **Missing uncertainty:** forecasts are often based on a single best estimate of the parameters, without their uncertainty.
+
+## My applications
+
+### Åknes rock slope
+
+Åknes is an unstable rock slope in western Norway that is monitored closely because a large rockslide could be dangerous. The slope produces small seismic events, and I model when and where they occur:
+
+- **Neyman–Scott models** with covariates, fitted with [simulation-based inference](sbi.qmd).
+- **Weather and recent activity** as drivers: our Weibull regression model links these to the waiting times between events, and is tested as a real-time forecast against Hawkes processes.
+
+![Fitted event rates at Åknes from 2015 to 2024 for several models, compared with a simple smoothed estimate (KDE, dashed). A yearly rhythm is clearly visible. Grey bands mark periods without geophone data.](../images/NS_intensity_function.png){fig-alt="Time series of expected microseismic events per day at Åknes, 2015 to 2024, for several fitted models"}
+
+![Training scheme for the Weibull model: a neural network predicts the scale parameter from event times and covariates, while the shape parameter is learned alongside it.](../images/weibull.png){fig-alt="Diagram of the training scheme for a Weibull model with a neural-network scale parameter"}
+
+### Earthquakes along the Norwegian margin
+
+*[Edit: what this work is about, at the level you are comfortable sharing before publication.]*
+
+![](../images/earthquakes-web.jpg){fig-alt="Two maps of a region off northern Norway: estimated background earthquake intensity on the left, and the completeness magnitude on the right"}
+
+See [Publications](../publications.qmd) for the papers.
+
+## Further reading
+
+- Ogata, Y. (1988). Statistical models for earthquake occurrences and residual analysis for point processes. *Journal of the American Statistical Association*, 83(401), 9–27.
+- Ogata, Y. (1998). Space-time point-process models for earthquake occurrences. *Annals of the Institute of Statistical Mathematics*, 50(2), 379–402.
