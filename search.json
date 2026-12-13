@@ -42,39 +42,165 @@
     "text": "I develop methods for modelling spatiotemporal data from geophysics.\nI am a PhD candidate in statistics at NTNU and the Centre for Geophysical Forecasting. My main focus is at the intersection of statistics and machine learning: point-process models for earthquakes and microseismicity, and neural methods for fitting models whose likelihoods are tricky."
   },
   {
-    "objectID": "research.html",
-    "href": "research.html",
+    "objectID": "research/summary-statistics.html",
+    "href": "research/summary-statistics.html",
+    "title": "Summary statistics",
+    "section": "",
+    "text": "The eye is quick to see clusters in a point pattern, but it is also easily fooled. Summary statistics turn “these points look clustered” into a number you can test: how many neighbours does a typical point have within a distance \\(r\\), compared with what complete randomness would give?"
+  },
+  {
+    "objectID": "research/summary-statistics.html#what-and-why",
+    "href": "research/summary-statistics.html#what-and-why",
+    "title": "Summary statistics",
+    "section": "",
+    "text": "The eye is quick to see clusters in a point pattern, but it is also easily fooled. Summary statistics turn “these points look clustered” into a number you can test: how many neighbours does a typical point have within a distance \\(r\\), compared with what complete randomness would give?"
+  },
+  {
+    "objectID": "research/summary-statistics.html#key-idea",
+    "href": "research/summary-statistics.html#key-idea",
+    "title": "Summary statistics",
+    "section": "Key idea",
+    "text": "Key idea\n\n\n\nTwo classical summaries for three simulated patterns. The grey band shows what a completely random (Poisson) pattern typically gives. A clustered pattern lies above it at short distances. A regular, hard-core pattern lies below it and has no pairs closer than the hard-core distance.\n\n\n\nRipley’s K-function counts the expected number of further points within distance \\(r\\) of a typical point, scaled by the intensity. For a Poisson process \\(K(r) = \\pi r^2\\), so the transformed version \\(L(r) - r = \\sqrt{K(r)/\\pi} - r\\) is zero under randomness.\nThe pair correlation function \\(g(r)\\) looks at pairs at exactly distance \\(r\\). It is easier to read at a given scale, but noisier to estimate.\n\n\n\n\n\n\n\nNoteFor the technical reader: definitions and estimation\n\n\n\n\n\nFor a stationary, isotropic process in the plane with intensity \\(\\rho\\),\n\\[\nK(r) = \\frac{1}{\\rho}\\,\\mathbb{E}^{!}_{o}\\!\\left[X\\big(b(o,r)\\big)\\right], \\qquad g(r) = \\frac{K'(r)}{2\\pi r},\n\\]\nwhere \\(\\mathbb{E}^{!}_{o}\\) is expectation under the reduced Palm distribution at the origin, the process seen from a typical point (see Point processes).\nThe figure uses patterns simulated on a torus, which removes edge effects. Real data need edge-corrected estimators, and inhomogeneous versions of \\(K\\) and \\(g\\) when the intensity varies in space. Otherwise, variation in intensity is easily mistaken for clustering.\n\n\n\nThese statistics are also the classical bridge to simulation-based inference: when a model’s likelihood is unavailable, one can compare simulated and observed patterns through their summaries. Neural networks can instead learn summaries directly from the data."
+  },
+  {
+    "objectID": "research/summary-statistics.html#my-work",
+    "href": "research/summary-statistics.html#my-work",
+    "title": "Summary statistics",
+    "section": "My work",
+    "text": "My work\n[Edit: how you use K, g and other summaries in your own work.]"
+  },
+  {
+    "objectID": "research/summary-statistics.html#further-reading",
+    "href": "research/summary-statistics.html#further-reading",
+    "title": "Summary statistics",
+    "section": "Further reading",
+    "text": "Further reading\n\nRipley, B. D. (1977). Modelling spatial patterns. Journal of the Royal Statistical Society, Series B, 39(2), 172–212.\nBaddeley, A., Rubak, E. and Turner, R. (2015). Spatial Point Patterns: Methodology and Applications with R. Chapman & Hall/CRC."
+  },
+  {
+    "objectID": "research/index.html",
+    "href": "research/index.html",
     "title": "Research",
     "section": "",
-    "text": "Many natural hazards, such as rockslides and earthquakes, are rare, noisy and only partly observed. A forecast that gives a single number is not very useful. A decision-maker needs to know how likely an event is, and how sure the model is about that estimate. My research is about building models that give both, and checking that their uncertainty can be trusted."
+    "text": "I work on statistical models for events that happen at random times and places, such as earthquakes, and on methods for fitting those models when classical methods break down. The four topics below build on each other: point processes are the models, summary statistics describe the patterns they produce, simulation-based inference fits them to data, and earthquake models are where it all comes together.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoint processes\n\n\nModels for events that happen at random times and places, and how they cluster.\n\n\n\n\n\n\n\n\n\n\n\n\nSummary statistics\n\n\nTurning “these points look clustered” into something you can measure and test.\n\n\n\n\n\n\n\n\n\n\n\n\nSimulation-based inference\n\n\nFitting models you can simulate from, but whose likelihood you cannot write down.\n\n\n\n\n\n\n\n\n\n\n\n\nEarthquake models\n\n\nETAS, where it falls short, and my applications from Åknes to the Norwegian margin.\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "research.html#forecasting-with-honest-uncertainty",
-    "href": "research.html#forecasting-with-honest-uncertainty",
-    "title": "Research",
+    "objectID": "research/point-processes.html",
+    "href": "research/point-processes.html",
+    "title": "Point processes",
     "section": "",
-    "text": "Many natural hazards, such as rockslides and earthquakes, are rare, noisy and only partly observed. A forecast that gives a single number is not very useful. A decision-maker needs to know how likely an event is, and how sure the model is about that estimate. My research is about building models that give both, and checking that their uncertainty can be trusted."
+    "text": "A point process is a model for events that occur at random locations in time, space, or both: earthquakes, lightning strikes, trees in a forest. The interesting question is usually not where single events happen, but how they relate to each other. Are they independent, do they cluster, or do they keep their distance?"
   },
   {
-    "objectID": "research.html#simulation-based-inference",
-    "href": "research.html#simulation-based-inference",
-    "title": "Research",
-    "section": "Simulation-based inference",
-    "text": "Simulation-based inference\nA statistical model is only as useful as our ability to fit it to data. For many realistic models of earthquakes and other clustered events, the likelihood, the formula that connects parameters to data, is too complicated to write down or to compute. Simulation-based inference sidesteps this: we simulate many datasets from the model, and train a neural network to recognise which parameters could have produced data that looks like ours.\nI work with neural likelihood and posterior estimators (including normalizing flows and neural classifiers), and with checks that tell us whether the resulting uncertainty is well calibrated.\n\n\n\nParameter estimates on simulated data. The neural method (NF, green) gives much narrower estimates than approximate Bayesian computation (ABC, grey). The dashed red line is the true value."
+    "objectID": "research/point-processes.html#what-and-why",
+    "href": "research/point-processes.html#what-and-why",
+    "title": "Point processes",
+    "section": "",
+    "text": "A point process is a model for events that occur at random locations in time, space, or both: earthquakes, lightning strikes, trees in a forest. The interesting question is usually not where single events happen, but how they relate to each other. Are they independent, do they cluster, or do they keep their distance?"
   },
   {
-    "objectID": "research.html#seismic-activity-at-åknes",
-    "href": "research.html#seismic-activity-at-åknes",
-    "title": "Research",
-    "section": "Seismic activity at Åknes",
-    "text": "Seismic activity at Åknes\nÅknes is an unstable rock slope in western Norway that is monitored closely because a large rockslide could be dangerous. My work there combines two ideas:\n\nPoint-process models describe when and where small seismic events occur, and how they cluster in time and space.\nWeather and recent activity as drivers: our Weibull regression model links these to the waiting times between microseismic events, and is tested as a real-time forecast against Hawkes processes.\n\n\n\n\nFitted event rates at Åknes from 2015 to 2024 for several models, compared with a simple smoothed estimate (KDE, dashed). A yearly rhythm is clearly visible. Grey bands mark periods without geophone data.\n\n\n\n\n\nTraining scheme for the Weibull model: a neural network predicts the scale parameter from event times and covariates, while the shape parameter is learned alongside it."
+    "objectID": "research/point-processes.html#key-idea",
+    "href": "research/point-processes.html#key-idea",
+    "title": "Point processes",
+    "section": "Key idea",
+    "text": "Key idea\n\n\n\nThree point processes. Left: a Poisson process, where points ignore each other. Middle: a Neyman–Scott process, where points cluster around hidden centres. Right: a Hawkes process in time, where every event temporarily raises the rate of new events.\n\n\nTwo families of clustering models are central to my work:\n\nNeyman–Scott processes: clusters form around unobserved “parent” points. Useful when events share a common cause.\nHawkes processes: events trigger new events. Useful when the past drives the future, as with aftershocks. The animation on the home page is a small Hawkes-type process.\n\n\n\n\n\n\n\nNoteFor the technical reader: moments and Palm distributions\n\n\n\n\n\nA point process \\(X\\) is often summarised by its moments. The intensity \\(\\rho(u)\\) is the expected number of points per unit area near \\(u\\), and the second-order product density \\(\\rho^{(2)}(u,v)\\) does the same for pairs. Their ratio, the pair correlation function\n\\[\ng(u,v) = \\frac{\\rho^{(2)}(u,v)}{\\rho(u)\\,\\rho(v)},\n\\]\nequals 1 for a Poisson process, exceeds 1 under clustering and is below 1 under regularity.\nThe Palm distribution describes the process as seen from a typical point: the distribution of \\(X\\) given that it has a point at \\(u\\). For a Poisson process, conditioning on a point changes nothing else (the Slivnyak–Mecke theorem). For a Neyman–Scott process, the reduced Palm distribution at \\(u\\) is the original process plus the rest of the cluster containing \\(u\\). This is why points in a clustered pattern see more neighbours than average, and it is the basis for second-order summaries such as the K-function.\nA Hawkes process is defined through its conditional intensity\n\\[\n\\lambda(t \\mid \\mathcal{H}_t) = \\mu + \\sum_{t_i &lt; t} \\phi(t - t_i),\n\\]\nwhere \\(\\mu\\) is a background rate and \\(\\phi\\) a triggering kernel. If \\(\\int \\phi &lt; 1\\), each event has on average fewer than one direct offspring, and the process is stable."
   },
   {
-    "objectID": "research.html#earthquake-models",
-    "href": "research.html#earthquake-models",
-    "title": "Research",
-    "section": "Earthquake models",
-    "text": "Earthquake models\n\nSee Publications for the papers."
+    "objectID": "research/point-processes.html#my-work",
+    "href": "research/point-processes.html#my-work",
+    "title": "Point processes",
+    "section": "My work",
+    "text": "My work\n\nInference for nonhomogeneous Neyman–Scott processes with covariates, applied to microseismicity at Åknes, using neural simulation-based inference. See Publications.\nHawkes and ETAS-type models for earthquake catalogues. See Earthquake models."
+  },
+  {
+    "objectID": "research/point-processes.html#further-reading",
+    "href": "research/point-processes.html#further-reading",
+    "title": "Point processes",
+    "section": "Further reading",
+    "text": "Further reading\n\nMøller, J. and Waagepetersen, R. P. (2004). Statistical Inference and Simulation for Spatial Point Processes. Chapman & Hall/CRC.\nDaley, D. J. and Vere-Jones, D. (2003, 2008). An Introduction to the Theory of Point Processes, Vols. I–II. Springer.\nHawkes, A. G. (1971). Spectra of some self-exciting and mutually exciting point processes. Biometrika, 58(1), 83–90."
+  },
+  {
+    "objectID": "research/sbi.html",
+    "href": "research/sbi.html",
+    "title": "Simulation-based inference",
+    "section": "",
+    "text": "Many realistic models are easy to simulate from but impossible to write a likelihood for. Clustered point processes with hidden parents are a typical example: the likelihood requires summing over every way the hidden structure could have produced the data. Simulation-based inference fits such models by comparing simulated and observed data instead."
+  },
+  {
+    "objectID": "research/sbi.html#what-and-why",
+    "href": "research/sbi.html#what-and-why",
+    "title": "Simulation-based inference",
+    "section": "",
+    "text": "Many realistic models are easy to simulate from but impossible to write a likelihood for. Clustered point processes with hidden parents are a typical example: the likelihood requires summing over every way the hidden structure could have produced the data. Simulation-based inference fits such models by comparing simulated and observed data instead."
+  },
+  {
+    "objectID": "research/sbi.html#key-idea",
+    "href": "research/sbi.html#key-idea",
+    "title": "Simulation-based inference",
+    "section": "Key idea",
+    "text": "Key idea\n\n\n\nNeural simulation-based inference: an expensive training phase on simulated data, done once, followed by fast inference for any observed dataset.\n\n\nThe classical approach, approximate Bayesian computation (ABC), keeps parameter values whose simulations look close to the observed data. It is simple and general, but slow, and it depends on a good choice of summary statistics and tolerance. Neural methods instead train a network on many simulated pairs of parameters and data, and then use it to answer questions about the parameters directly.\n\n\n\nParameter estimates on simulated data. The neural method (NF, green) gives much narrower estimates than ABC (grey). The dashed red line is the true value."
+  },
+  {
+    "objectID": "research/sbi.html#methods-at-a-glance",
+    "href": "research/sbi.html#methods-at-a-glance",
+    "title": "Simulation-based inference",
+    "section": "Methods at a glance",
+    "text": "Methods at a glance\n\n\n\n\n\n\n\n\n\nMethod\nWhat is learned\nResult\nReusable for new data?\n\n\n\n\nABC\nNothing: simulations close to the data are kept\nPosterior samples\nNo, start over\n\n\nNeural posterior estimation (NPE)\n\\(p(\\theta \\mid x)\\) directly\nPosterior\nYes (amortised)\n\n\nNeural likelihood estimation\n\\(p(x \\mid \\theta)\\), or of summaries\nLikelihood, combined with the prior by MCMC\nPartly\n\n\nNeural ratio and classifier methods\n\\(p(x \\mid \\theta) / p(x)\\), via a classifier\nLikelihood up to a constant\nPartly\n\n\nNeural Bayes estimators\nA map from data to an estimate\nPoint estimates, and quantiles for intervals\nYes (amortised)\n\n\n\n\n\n\n\n\n\nNoteFor the technical reader: calibration and pitfalls\n\n\n\n\n\nA neural approximation can be confidently wrong, so checking it matters as much as fitting it.\n\nCalibration: simulation-based calibration and coverage tests check whether credible intervals contain the truth as often as they claim. Classifier-based likelihoods can also be recalibrated, for example by Platt scaling or Godambe-type adjustments.\nModel checks: posterior predictive checks compare new simulations from the fitted model with the observed data, for example through the summary statistics.\nMisspecification: the network only knows the simulator. If the real data differ from anything the simulator can produce, the answer may still look precise, so out-of-distribution checks are needed."
+  },
+  {
+    "objectID": "research/sbi.html#my-work",
+    "href": "research/sbi.html#my-work",
+    "title": "Simulation-based inference",
+    "section": "My work",
+    "text": "My work\nIn Singsaas, Paige and Eidsvik (2026) we use neural likelihood estimators, normalizing flows and calibrated neural classifiers, for nonhomogeneous Neyman–Scott processes. Applied to seismic events and covariates at Åknes, they are better calibrated and far cheaper than ABC. See Publications."
+  },
+  {
+    "objectID": "research/sbi.html#further-reading",
+    "href": "research/sbi.html#further-reading",
+    "title": "Simulation-based inference",
+    "section": "Further reading",
+    "text": "Further reading\n\nCranmer, K., Brehmer, J. and Louppe, G. (2020). The frontier of simulation-based inference. PNAS, 117(48), 30055–30062.\nBeaumont, M. A., Zhang, W. and Balding, D. J. (2002). Approximate Bayesian computation in population genetics. Genetics, 162(4), 2025–2035.\nSainsbury-Dale, M., Zammit-Mangion, A. and Huser, R. (2024). Likelihood-free parameter estimation with neural Bayes estimators. The American Statistician, 78(1), 1–14."
+  },
+  {
+    "objectID": "research/earthquakes.html",
+    "href": "research/earthquakes.html",
+    "title": "Earthquake models",
+    "section": "",
+    "text": "Earthquakes cluster. A large event is followed by aftershocks, which can trigger aftershocks of their own. Forecasting seismicity means separating this cascade from the steady background, and getting the uncertainty right."
+  },
+  {
+    "objectID": "research/earthquakes.html#what-and-why",
+    "href": "research/earthquakes.html#what-and-why",
+    "title": "Earthquake models",
+    "section": "",
+    "text": "Earthquakes cluster. A large event is followed by aftershocks, which can trigger aftershocks of their own. Forecasting seismicity means separating this cascade from the steady background, and getting the uncertainty right."
+  },
+  {
+    "objectID": "research/earthquakes.html#the-etas-model",
+    "href": "research/earthquakes.html#the-etas-model",
+    "title": "Earthquake models",
+    "section": "The ETAS model",
+    "text": "The ETAS model\nThe epidemic-type aftershock sequence (ETAS) model is the standard statistical model for this. Every earthquake is either a background event or triggered by an earlier one. Larger earthquakes trigger more aftershocks, the rate of aftershocks decays with time (the Omori–Utsu law), and magnitudes follow the Gutenberg–Richter law, where each step up in magnitude is about ten times rarer.\n\n\n\nA simulated year of earthquakes from an ETAS model. Background events (orange) occur at a constant rate, and triggered events (blue) follow larger ones. The magnitude 6.1 event on day 180 sets off a sequence that dominates the catalogue for weeks.\n\n\n\n\n\n\n\n\nNoteFor the technical reader: the model\n\n\n\n\n\nThe temporal ETAS model has conditional intensity\n\\[\n\\lambda(t \\mid \\mathcal{H}_t) = \\mu + \\sum_{t_i &lt; t} K\\, e^{\\alpha (m_i - M_0)}\\, f(t - t_i),\n\\qquad f(t) = \\frac{(p-1)\\,c^{p-1}}{(t + c)^{p}},\n\\]\nwith magnitudes drawn independently from the Gutenberg–Richter density \\(\\beta e^{-\\beta(m - M_0)}\\) for \\(m \\ge M_0\\), where \\(\\beta = b \\ln 10\\). Here \\(K\\) is the expected number of direct aftershocks of an event at the threshold magnitude \\(M_0\\). For \\(\\alpha &lt; \\beta\\) the branching ratio is \\(n = K \\beta / (\\beta - \\alpha)\\), the mean number of direct aftershocks per event, and \\(n &lt; 1\\) keeps the process stable. Spatial ETAS adds a kernel for where aftershocks occur, usually widening with magnitude.\nThe figure uses \\(\\mu = 0.4\\) per day, \\(K = 0.18\\), \\(\\alpha = 1.7\\), \\(c = 0.01\\) days, \\(p = 1.2\\), \\(b = 1\\) and \\(M_0 = 2.5\\), so \\(n \\approx 0.69\\), with one magnitude 6.1 event added on day 180."
+  },
+  {
+    "objectID": "research/earthquakes.html#where-standard-etas-falls-short",
+    "href": "research/earthquakes.html#where-standard-etas-falls-short",
+    "title": "Earthquake models",
+    "section": "Where standard ETAS falls short",
+    "text": "Where standard ETAS falls short\n\nIncomplete catalogues: right after a large earthquake, small events are missed because their signals overlap. Networks are also less sensitive far from stations, so the completeness magnitude varies in space and time. Ignoring this biases the parameter estimates.\nConstant background: a stationary background rate ignores slow drivers such as fluids or seasonal effects.\nIndependent magnitudes: the Gutenberg–Richter law with a fixed \\(b\\)-value ignores evidence that the magnitude distribution can change over time and space.\nHard estimation: the likelihood is flat in some directions, the parameters trade off against each other, estimates are unstable for short catalogues, and fitting is expensive for large ones.\nMissing uncertainty: forecasts are often based on a single best estimate of the parameters, without their uncertainty."
+  },
+  {
+    "objectID": "research/earthquakes.html#my-applications",
+    "href": "research/earthquakes.html#my-applications",
+    "title": "Earthquake models",
+    "section": "My applications",
+    "text": "My applications\n\nÅknes rock slope\nÅknes is an unstable rock slope in western Norway that is monitored closely because a large rockslide could be dangerous. The slope produces small seismic events, and I model when and where they occur:\n\nNeyman–Scott models with covariates, fitted with simulation-based inference.\nWeather and recent activity as drivers: our Weibull regression model links these to the waiting times between events, and is tested as a real-time forecast against Hawkes processes.\n\n\n\n\nFitted event rates at Åknes from 2015 to 2024 for several models, compared with a simple smoothed estimate (KDE, dashed). A yearly rhythm is clearly visible. Grey bands mark periods without geophone data.\n\n\n\n\n\nTraining scheme for the Weibull model: a neural network predicts the scale parameter from event times and covariates, while the shape parameter is learned alongside it.\n\n\n\n\nEarthquakes along the Norwegian margin\n[Edit: what this work is about, at the level you are comfortable sharing before publication.]\n\nSee Publications for the papers."
+  },
+  {
+    "objectID": "research/earthquakes.html#further-reading",
+    "href": "research/earthquakes.html#further-reading",
+    "title": "Earthquake models",
+    "section": "Further reading",
+    "text": "Further reading\n\nOgata, Y. (1988). Statistical models for earthquake occurrences and residual analysis for point processes. Journal of the American Statistical Association, 83(401), 9–27.\nOgata, Y. (1998). Space-time point-process models for earthquake occurrences. Annals of the Institute of Statistical Mathematics, 50(2), 379–402."
   },
   {
     "objectID": "projects.html",
