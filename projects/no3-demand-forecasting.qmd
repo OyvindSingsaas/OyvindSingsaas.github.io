@@ -1,0 +1,19 @@
+---
+title: "Zero-Shot Electricity Demand Forecasting in Trøndelag (NO3)"
+description: "Probabilistic 24h and 168h forecasts with Timestral-28M, Elhub data and real archived weather forecasts — zero-shot on CPU."
+image: ../images/no3/fig1_no3_overview.png
+---
+
+Probabilistic 24h and 168h forecasting with **Timestral-28M**, Elhub data, and real archived NWP weather forecasts — zero-shot on CPU.
+
+![Six years of Elhub hourly consumption (2021–2026) paired with Trondheim temperature. Industrial load (57%) forms a steady baseload, while households (22%) drive steep heating swings.](../images/no3/fig1_no3_overview.png){fig-alt="Monthly NO3 electricity demand by sector (2021–2026) and temperature sensitivity"}
+
+## Highlights
+
+- **Data:** 6 years of hourly NO3 consumption (Elhub, UTC-normalized) + Trondheim/Namsos temperatures (Open-Meteo ERA5 history & archived NWP forecasts, lead days 1–7) + Norwegian public holidays.
+- **Day-ahead (24h):** **1.46% MAPE** vs. 2.64% yesterday naive and 5.82% last-week naive (−45%).
+- **Week-ahead (168h, real NWP):** **2.17% MAPE** (80.3% coverage on 80% PI) vs. 3.35% demand-only, 4.37% yesterday naive, and 4.80% last-week naive (−35% from weather).
+
+![](../images/no3/fig2_model_comparison.png){fig-alt="Timestral-28M MAPE compared to naive baselines for 24h and 168h forecasts"}
+
+![Easter 2026 week-ahead forecast with Norwegian red days shaded. The lower panel compares observed vs. archived NWP temperature — showing no oracle leakage and explaining the slight overprediction on Apr 3 (forecast ~−4°C vs. observed ~0°C).](../images/no3/fig3_week_ahead_forecast.png){fig-alt="Easter 2026 week-ahead NO3 demand forecast with 80% prediction interval and archived NWP temperature"}

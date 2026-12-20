@@ -10,7 +10,8 @@ website:
       - href: research/index.qmd
         text: Research
       - publications.qmd
-      - projects.qmd
+      - href: projects/index.qmd
+        text: Projects
       - about.qmd
 
 format:

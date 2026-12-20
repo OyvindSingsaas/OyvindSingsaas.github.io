@@ -1,0 +1,14 @@
+---
+title: "Projects"
+listing:
+  contents:
+    - no3-demand-forecasting.qmd
+    - cozyspace.qmd
+  type: grid
+  grid-columns: 2
+  sort: false
+  fields: [image, title, description]
+  image-height: 200px
+---
+
+Things I build outside of research, for fun and to learn.
