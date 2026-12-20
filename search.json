@@ -14,13 +14,6 @@
     "text": "Background\n\nPhD, Statistics, NTNU (2024 to 2027, expected)\nMSc, Applied Physics and Mathematics (Industrial Mathematics), NTNU. Thesis: neural networks for genomic prediction in a wild bird population.\nExchange semester, Budapest University of Technology and Economics (physics), spring 2022\nSummer internship, If Insurance: statistical modelling in Python"
   },
   {
-    "objectID": "about.html#tools",
-    "href": "about.html#tools",
-    "title": "About",
-    "section": "Tools",
-    "text": "Tools\nPython, PyTorch, TensorFlow, SQL, Git, LaTeX."
-  },
-  {
     "objectID": "about.html#contact",
     "href": "about.html#contact",
     "title": "About",
@@ -32,14 +25,7 @@
     "href": "about.html#outside-work",
     "title": "About",
     "section": "Outside work",
-    "text": "Outside work\nI prefer to spend my free time outdoors, hiking, cycling, hunting or fishing!"
-  },
-  {
-    "objectID": "about.html#a-recommendation",
-    "href": "about.html#a-recommendation",
-    "title": "About",
-    "section": "A recommendation",
-    "text": "A recommendation\nIf you want your donations to do as much good as possible, have a look at Gi Effektivt, a Norwegian nonprofit that makes it easy to give to highly effective charities."
+    "text": "Outside work\nI prefer to spend my free time outdoors, hiking, cycling, hunting or fishing!\nIf you want your donations to do as much good as possible, have a look at Gi Effektivt, a Norwegian nonprofit that makes it easy to give to highly effective charities."
   },
   {
     "objectID": "index.html",
@@ -47,6 +33,13 @@
     "title": "Øyvind Singsaas",
     "section": "",
     "text": "I develop methods for modelling spatiotemporal data from geophysics.\nI am a PhD candidate in statistics at NTNU and the Centre for Geophysical Forecasting. My main focus is at the intersection of statistics and machine learning: point-process models for earthquakes and microseismicity, and neural methods for fitting models whose likelihoods are tricky."
+  },
+  {
+    "objectID": "projects/cozyspace.html",
+    "href": "projects/cozyspace.html",
+    "title": "CozySpace",
+    "section": "",
+    "text": "Live visualization of the speed of our signals traveling to different man-made objects such as Voyager and other space events. Explore the sounds of outer space by hovering your mouse over different objects and learn about their origin.\n\n\n\nCozySpace sketch\n\n\nOpen the sketch\nStatus: early sketch."
   },
   {
     "objectID": "research/summary-statistics.html",
@@ -210,18 +203,25 @@
     "text": "Further reading\n\nOgata, Y. (1988). Statistical models for earthquake occurrences and residual analysis for point processes. Journal of the American Statistical Association, 83(401), 9–27.\nOgata, Y. (1998). Space-time point-process models for earthquake occurrences. Annals of the Institute of Statistical Mathematics, 50(2), 379–402."
   },
   {
-    "objectID": "projects.html",
-    "href": "projects.html",
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
     "title": "Projects",
     "section": "",
-    "text": "Things I build outside of research, for fun and to learn."
+    "text": "Things I build outside of research, for fun and to learn.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nZero-Shot Electricity Demand Forecasting in Trøndelag (NO3)\n\n\nProbabilistic 24h and 168h forecasts with Timestral-28M, Elhub data and real archived weather forecasts — zero-shot on CPU.\n\n\n\n\n\n\n\n\n\n\n\n\nCozySpace\n\n\nLive visualization of our signals travelling to Voyager and other spacecraft.\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "projects.html#cozyspace",
-    "href": "projects.html#cozyspace",
-    "title": "Projects",
-    "section": "CozySpace",
-    "text": "CozySpace\nLive visualization of the speed of our signals traveling to different man-made objects such as Voyager and other space events. Explore the sounds of outer space by hovering your mouse over different objects and learn about their origin.\n\n\n\nCozySpace sketch\n\n\nOpen the sketch\nStatus: early sketch."
+    "objectID": "projects/no3-demand-forecasting.html",
+    "href": "projects/no3-demand-forecasting.html",
+    "title": "Zero-Shot Electricity Demand Forecasting in Trøndelag (NO3)",
+    "section": "",
+    "text": "Probabilistic 24h and 168h forecasting with Timestral-28M, Elhub data, and real archived NWP weather forecasts — zero-shot on CPU."
+  },
+  {
+    "objectID": "projects/no3-demand-forecasting.html#highlights",
+    "href": "projects/no3-demand-forecasting.html#highlights",
+    "title": "Zero-Shot Electricity Demand Forecasting in Trøndelag (NO3)",
+    "section": "Highlights",
+    "text": "Highlights\n\nData: 6 years of hourly NO3 consumption (Elhub, UTC-normalized) + Trondheim/Namsos temperatures (Open-Meteo ERA5 history & archived NWP forecasts, lead days 1–7) + Norwegian public holidays.\nDay-ahead (24h): 1.46% MAPE vs. 2.64% yesterday naive and 5.82% last-week naive (−45%).\nWeek-ahead (168h, real NWP): 2.17% MAPE (80.3% coverage on 80% PI) vs. 3.35% demand-only, 4.37% yesterday naive, and 4.80% last-week naive (−35% from weather).\n\n\n\n\n\nEaster 2026 week-ahead forecast with Norwegian red days shaded. The lower panel compares observed vs. archived NWP temperature — showing no oracle leakage and explaining the slight overprediction on Apr 3 (forecast ~−4°C vs. observed ~0°C)."
   },
   {
     "objectID": "publications.html",

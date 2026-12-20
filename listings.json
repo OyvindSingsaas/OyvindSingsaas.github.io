@@ -7,5 +7,12 @@
       "/research/sbi.html",
       "/research/earthquakes.html"
     ]
+  },
+  {
+    "listing": "/projects/index.html",
+    "items": [
+      "/projects/no3-demand-forecasting.html",
+      "/projects/cozyspace.html"
+    ]
   }
 ]
