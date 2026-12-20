@@ -1,18 +1,49 @@
 ---
 title: "Zero-Shot Electricity Demand Forecasting in Trøndelag (NO3)"
-description: "Probabilistic 24h and 168h forecasts with Timestral-28M, Elhub data and real archived weather forecasts — zero-shot on CPU."
+description: "This is my exploration of time series foundation models (TSFMs) for zero-shot forecasting of electricity demand in Trøndelag, implemented using Gemini Neon."
 image: ../images/no3/fig1_no3_overview.png
 ---
-
-Probabilistic 24h and 168h forecasting with **Timestral-28M**, Elhub data, and real archived NWP weather forecasts — zero-shot on CPU.
-
-![Six years of Elhub hourly consumption (2021–2026) paired with Trondheim temperature. Industrial load (57%) forms a steady baseload, while households (22%) drive steep heating swings.](../images/no3/fig1_no3_overview.png){fig-alt="Monthly NO3 electricity demand by sector (2021–2026) and temperature sensitivity"}
 
 ## Highlights
 
 - **Data:** 6 years of hourly NO3 consumption (Elhub, UTC-normalized) + Trondheim/Namsos temperatures (Open-Meteo ERA5 history & archived NWP forecasts, lead days 1–7) + Norwegian public holidays.
 - **Day-ahead (24h):** **1.46% MAPE** vs. 2.64% yesterday naive and 5.82% last-week naive (−45%).
 - **Week-ahead (168h, real NWP):** **2.17% MAPE** (80.3% coverage on 80% PI) vs. 3.35% demand-only, 4.37% yesterday naive, and 4.80% last-week naive (−35% from weather).
+
+## Time series foundation models and Timestral
+
+Traditional forecasting approaches — from statistical models like ARIMA to deep learning architectures like PatchTST — are typically trained on a specific dataset and must be re-fitted whenever you move to a new domain or series. Time series foundation models (TSFMs) take the pre-training approach from language modeling and apply it to sequential data. By training once on a large, diverse corpus of time series, a TSFM learns reusable temporal structures such as trends, nested seasonalities, and shock responses. At inference time, it can forecast a series it has never seen before in a **zero-shot** setting, with no task-specific training required.
+
+For this project I used **Timestral**, a family of open-weight TSFMs released by Mistral AI in four sizes: 5M, 28M, 123M, and 209M parameters. Timestral is a causal, patch-based transformer (32 time steps per patch) that uses Decoupled Horizon Forecasting, generating predictions from separate horizon tokens that attend to the encoded context. It is pre-trained on synthetic time series and post-trained on a mixture of real and synthetic data, and it runs efficiently on a standard CPU without requiring a GPU.
+
+Three capabilities made Timestral particularly well suited for electricity demand forecasting:
+
+- **Long context:** It accepts up to 32,768 historical time steps (about 3.7 years of hourly data) and forecasts up to 1,024 steps in a single forward pass.
+- **Probabilistic outputs:** Rather than returning a single number, it predicts 21 non-crossing quantiles (from 0.01 to 0.99), making it straightforward to evaluate uncertainty bands alongside point forecasts.
+- **Flexible covariates:** It supports univariate and multivariate targets as well as past-only and known-future covariates, allowing exogenous drivers like weather forecasts and calendar flags to pass information to the demand target without leaking future target values.
+
+## The data
+
+The target is total hourly electricity consumption in Norway's **NO3 (Trøndelag)** bidding zone. Because the region combines heavy industrial load with weather-sensitive heating demand, it is a useful testbed for both seasonality and covariate modeling.
+
+![Six years of Elhub hourly consumption (2021–2026) paired with Trondheim temperature. Industrial load (57%) forms a steady baseload, while households (22%) drive steep heating swings.](../images/no3/fig1_no3_overview.png){fig-alt="Monthly NO3 electricity demand by sector (2021–2026) and temperature sensitivity"}
+
+- **Electricity consumption (Elhub):** Six full years of hourly NO3 data (`2021-01-01` to `2026-12-18`, totaling 52,272 hours with zero missing values), assembled from Elhub's public API and an exported dataset. Consumption is split across five sectors: secondary/industry (57%), households (22%), tertiary/commercial (17%), primary (3%), and cabins (1.5%).
+- **Timezone hygiene:** Raw Elhub timestamps use local `+01:00` and `+02:00` offsets. All series are converted to a gapless UTC hourly grid to avoid duplicate or missing clock hours around daylight saving transitions, while human-behavior calendar features (hour, day of week, and Norwegian public holidays) are computed in `Europe/Oslo` local time.
+- **Temperature and archived weather forecasts (Open-Meteo):** Hourly `temperature_2m` for **Trondheim** (coastal, population center) and **Namsos** (further north and noticeably colder in winter) captures regional weather variation. Over the six-year period, total NO3 demand correlates strongly with Trondheim temperature (*r* = −0.81), driven by households (*r* = −0.87) rather than flatter industrial baseload (*r* = −0.42). Crucially, to avoid oracle leakage when forecasting a week ahead, the evaluation feeds historical ERA5 temperatures in the past context and **real archived Open-Meteo NWP weather forecasts** (`previous-runs-api`, lead days 1–7) over the forecast horizon. In this archive, real forecast RMSE grows from 1.34°C at day 1 to 3.16°C (Trondheim) and 3.86°C (Namsos) at day 7.
+- **Spot prices (hvakosterstrommen.no):** Six years of hourly NO3 spot prices (`NOK/kWh`) were also collected to test whether price signals explain industrial demand shifts. Average NO3 prices jumped fourfold in 2026 (1.01 vs. 0.25 NOK/kWh in 2025), though once temperature was controlled for, price correlation with industrial demand was near zero and past spot prices were left out of the final model.
+
+## Modeling specifics
+
+All experiments use **`Timestral-28M`** zero-shot on CPU (no fine-tuning or hyperparameter search on the test period), chosen as a practical balance between accuracy and inference speed.
+
+- **Targets and horizons:** The primary target is total hourly NO3 demand (`total_kwh`, summing all five sectors). Two operational horizons are evaluated using rolling-origin backtests across 2026: **day-ahead (24h)** across 24 evenly spaced origins, and **week-ahead (168h)** across 12 monthly origins.
+- **Context length:** The day-ahead comparison uses a 4,096-hour (~5.7-month) context window. For the week-ahead model, extending context to **17,520 hours (2 full years)** lets Timestral directly observe two complete annual cycles — including major moving Norwegian holidays such as Easter and Pentecost — in a single forward pass.
+- **Covariates:** Keeping the feature set compact proved important for zero-shot performance. The main week-ahead model uses three `known_covariates` channels: Trondheim temperature, Namsos temperature (both using observed values in context and real lead-matched NWP forecasts over the horizon), and a single binary `is_non_workday` flag combining weekends and official Norwegian public holidays (*røde dager*).
+- **Baselines and evaluation:** Timestral is benchmarked against two transparent seasonal naive baselines — repeating the same hour from **yesterday** (`Naive-24h`) and from **last week** (`Naive-168h`). Point accuracy is measured with MAPE, MAE, and RMSE on the predicted median, while probabilistic calibration is checked via empirical coverage of the 80% prediction interval `[q10, q90]`. On the 12 rolling week-ahead origins, `Timestral-28M` with two-year context and real NWP weather reached **2.17% MAPE** (down from 3.35% demand-only, 4.37% `Naive-24h`, and 4.80% `Naive-168h`) with **80.3% coverage** on the 80% interval. On the day-ahead horizon, it achieved **1.46% MAPE** compared to 2.64% for `Naive-24h` and 5.82% for `Naive-168h`.
+- **What else was checked:** A few alternative designs were tested and kept out of the headline comparison to avoid clutter — forecasting the five sectors jointly and summing them (similar accuracy, ~2× slower), a multi-resolution 5-year daily-plus-residual decomposition (much faster on CPU and strong around May holidays, though less accurate overall and at Easter than end-to-end hourly attention), and adding past spot prices (no week-ahead gain).
+
+## Results
 
 ![](../images/no3/fig2_model_comparison.png){fig-alt="Timestral-28M MAPE compared to naive baselines for 24h and 168h forecasts"}
 
