@@ -10,4 +10,4 @@ Live visualization of the speed of our signals traveling to different man-made o
 
 [Open the sketch](https://oyvindsingsaas.github.io/CozySpace/sketch/){.btn .btn-outline-primary}
 
-*Status: early sketch.*
+*Status: early sketch. Built with Claude Opus 5.5.*
