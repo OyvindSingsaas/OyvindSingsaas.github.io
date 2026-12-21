@@ -142,6 +142,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
   <li><a href="#modeling-specifics" id="toc-modeling-specifics" class="nav-link" data-scroll-target="#modeling-specifics">Modeling specifics</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#combining-models-mixture-of-experts" id="toc-combining-models-mixture-of-experts" class="nav-link" data-scroll-target="#combining-models-mixture-of-experts">Combining Models (Mixture of Experts)</a></li>
+  <li><a href="#breaking-demand-down-by-sector" id="toc-breaking-demand-down-by-sector" class="nav-link" data-scroll-target="#breaking-demand-down-by-sector">Breaking Demand Down by Sector</a></li>
   </ul>
 </nav>
     </div>
@@ -225,6 +227,42 @@ ul.task-list li input[type="checkbox"] {
 <figure class="figure">
 <p><img src="../images/no3/fig3_week_ahead_forecast.png" class="img-fluid figure-img" alt="Easter 2026 week-ahead NO3 demand forecast with 80% prediction interval and archived NWP temperature"></p>
 <figcaption>Easter 2026 week-ahead forecast with Norwegian red days shaded. The lower panel compares observed vs.&nbsp;archived NWP temperature — showing no oracle leakage and explaining the slight overprediction on Apr 3 (forecast ~−4°C vs.&nbsp;observed ~0°C).</figcaption>
+</figure>
+</div>
+</section>
+<section id="combining-models-mixture-of-experts" class="level2">
+<h2 class="anchored" data-anchor-id="combining-models-mixture-of-experts">Combining Models (Mixture of Experts)</h2>
+<p>Since the four model families make different kinds of mistakes — for example, on Easter 2026 the tree-based model (XGBoost) predicted too low while the others predicted too high — combining them is a natural next step. Rather than trusting a single model everywhere, I tested both fixed weighted averages and adaptive “mixture of experts” rules that adjust how much weight each model gets depending on the situation, such as the forecast day, temperature, and whether it is a Norwegian public holiday.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/no3/moe3_holiday_overlay.png" class="img-fluid figure-img" alt="Easter 2026 NO3 demand with Timestral, XGBoost and blended forecasts, and hourly mixture-of-experts weights below"></p>
+<figcaption>Easter 2026 week-ahead forecasts. The fixed blend (“Static Simplex”, blue) reaches 2.34% error, against 2.86% for Timestral and 2.90% for XGBoost. The lower panel shows how the adaptive rule shifts its weights hour by hour.</figcaption>
+</figure>
+</div>
+<p>Every blending rule was tested fairly on weeks it had never seen before. Even a simple fixed blend beat every individual model overall: on day-ahead forecasts it improved average error slightly from 1.24% (Timestral alone) to 1.22%, and across the 15 week-ahead test weeks (including major holidays) it dropped error from 2.42% to 2.34% using roughly half Timestral, a quarter XGBoost, and a quarter classical regression. The gains were largest during holiday weeks, where opposing errors cancelled out and brought the error down from 2.96% for Timestral alone to 2.48%.</p>
+<p>The adaptive gating rule revealed something very intuitive about when to trust each model. On normal workdays it relied mostly on Timestral (44%), while on Norwegian red days it automatically shifted weight toward XGBoost (41%) and the classical model (33%). Over a seven-day horizon, it also gradually phased out the recurrent neural network as drift grew (from 29% on day 1 down to 2.5% on day 7) and leaned more on the steady classical model. With only 15 weeks of test data, the simpler fixed blend still outperformed the adaptive rule slightly in accuracy, showing that dynamic weighting works best once you have a larger history of past forecasts to learn from.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/no3/moe2_gating_weights.png" class="img-fluid figure-img" alt="Mixture-of-experts weights for the classical model, XGBoost, RNN and Timestral by lead day and by workday, weekend and red day"></p>
+<figcaption>Average weights learned by the adaptive rule, by forecast day (left) and by type of day (right).</figcaption>
+</figure>
+</div>
+</section>
+<section id="breaking-demand-down-by-sector" class="level2">
+<h2 class="anchored" data-anchor-id="breaking-demand-down-by-sector">Breaking Demand Down by Sector</h2>
+<p>Up to this point, every model was predicting total electricity demand in Trøndelag as a single curve. In reality, that curve mixes together very different users: steady industrial plants (57% of total demand), weather-sensitive households (22%), commercial buildings (17%), primary industries like farming (3%), and cabins (1.5%), which swing sharply on weekends and holidays.</p>
+<p>To take advantage of that structure, I ran the classical model, XGBoost, and Timestral separately on each of the five sectors, learned a custom model mix for each sector, and summed the five predictions back up to total NO3 demand. Disaggregating helped every single model family on its own, and each sector clearly preferred a different mix of experts. Industry benefited most from an even three-way split (34% classical, 31% XGBoost, 34% Timestral), households, commercial buildings, and primary industries leaned heavily on Timestral (56–67%), and volatile holiday cabins split almost evenly between XGBoost (51%) and Timestral (47%).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/no3/sector_moe1_weights.png" class="img-fluid figure-img" alt="Stacked bars of classical, XGBoost and Timestral weights for industry, households, commercial, primary and cabins"></p>
+<figcaption>The model mix learned for each sector, with each sector’s share of total demand and its forecast error.</figcaption>
+</figure>
+</div>
+<p>Summing those sector-specific mixes gave the best overall week-ahead result of the entire project: 2.26% average error across the 15 test weeks, down from 2.34% for the blended total model and 2.42% for Timestral alone (nearly 7% lower error in megawatt-hours). The biggest surprise showed up on the holiday weeks: breaking demand into sectors let XGBoost capture holiday drops remarkably well, cutting combined holiday-week error down to 2.16%, while the five-sector blend came closest overall during Pentecost (Pinse) at 1.95%.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/no3/sector_moe_holidays_showcase.png" class="img-fluid figure-img" alt="Easter, Ascension and Constitution Day, and Pentecost 2026: actual NO3 demand against Timestral, total blend, five-sector blend and five-sector XGBoost"></p>
+<figcaption>Forecasts for the three 2026 holiday weeks, with public holidays shaded and each model’s error in the legend.</figcaption>
 </figure>
 </div>
 
